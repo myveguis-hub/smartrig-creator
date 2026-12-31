@@ -758,9 +758,9 @@ LLAppViewer::LLAppViewer()
 
     // gDirUtilp->initAppDirs("SecondLife");
 #if ADDRESS_SIZE == 64
-    gDirUtilp->initAppDirs( APP_NAME + "_x64" );
+    gDirUtilp->initAppDirs("SmartRigCreator_x64");
 #else
-    gDirUtilp->initAppDirs(APP_NAME);
+    gDirUtilp->initAppDirs("SmartRigCreator");
 #endif
 
     // </FS:ND>
@@ -5359,9 +5359,9 @@ void LLAppViewer::purgeCacheImmediate()
 std::string LLAppViewer::getSecondLifeTitle() const
 {
 #if ADDRESS_SIZE == 64
-    return LLTrans::getString( "APP_NAME" ) + "_x64";
+    return "SmartRigCreator_x64";
 #else
-    return LLTrans::getString("APP_NAME");
+    return "SmartRigCreator";
 #endif
 }
 

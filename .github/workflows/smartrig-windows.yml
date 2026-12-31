@@ -6,6 +6,8 @@ on:
       - '.github/workflows/smartrig-windows.yml'
       - 'indra/newview/smartrig_native.*'
       - 'indra/newview/llfloatersmartrigcreator.*'
+      - 'indra/newview/installers/windows/installer_template.nsi'
+      - 'indra/newview/fs_viewer_manifest.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -75,8 +77,7 @@ jobs:
         with:
           name: SmartRig-Creator-Windows-unsigned
           path: |
-            build-*/newview/*.exe
-            build-*/newview/Release/*Setup*.exe
-            build-*/newview/Release/*Installer*.exe
+            build-*/newview/*SmartRigCreator*Setup.exe
+            build-*/newview/Release/*SmartRigCreator*Setup.exe
           if-no-files-found: error
           retention-days: 7
