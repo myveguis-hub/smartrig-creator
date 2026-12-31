@@ -1,36 +1,15 @@
-<img align="left" width="100" height="100" src="doc/firestorm_256.png" alt="Logo of Firestorm viewer"/>
+# SmartRig Creator
 
-**[Firestorm](https://www.firestormviewer.org) is a free client for 3D virtual worlds such as Second Life and various OpenSim worlds where users can create, connect and chat with others from around the world.**
+**Independent Second Life creator-viewer prototype.** Based on Firestorm 7.2.3; not an official Firestorm or Linden Lab release. Built for local, Blender-independent garment rigging.
 
-This repository contains the official source code for the Firestorm viewer.
+## Current development build
 
-## Open Source
+- Build > SmartRig Creator: choose a weighted authorized devkit DAE, optionally another mesh from the same skeleton (feet/head), and the aligned garment DAE.
+- Native C++ engine; topology-aware left/right leg isolation; four normalized influences; preserve position, topology, UV and materials.
+- Optional current-own-avatar pose/shape samples; conservative experimental correction based on relative clearance, not guaranteed collision elimination.
+- Local Mesh preview explicitly separate. Original files are never modified.
+- Windows build and in-world testing are pending. Do not install older unisolated CI artifacts or use them as a production viewer.
 
-Firestorm is a third party viewer derived from the official [Second Life](https://github.com/secondlife/viewer) client. The client codebase has been open source since 2007 and is available under the LGPL license.
+[Development notes](doc/smartrig-creator.md) · [Windows build status](https://github.com/myveguis-hub/smartrig-creator/actions)
 
-## Download
-
-Pre-built versions of the viewer releases for Windows, Mac and Linux can be downloaded from the [official website](https://www.firestormviewer.org/choose-your-platform/).
-
-## Build Instructions
-
-Build instructions for each operating system can be found using the links below and in the official [wiki](https://wiki.firestormviewer.org).
-
-- [Windows](doc/building_windows.md)
-- [Mac](doc/building_macos.md)
-- [Linux](doc/building_linux.md)
-
-> [!NOTE]
-> We do not provide support for compiling the viewer or issues resulting from using a self-compiled viewer. However, there is a self-compilers group within Second Life that can be joined to ask questions related to compiling the viewer: [Firestorm Self Compilers](https://tinyurl.com/firestorm-self-compilers)
-
-## Contribute
-
-Help make Firestorm better! You can get involved with improvements by filing bugs and suggesting enhancements via [JIRA](https://jira.firestormviewer.org) or [creating pull requests](CONTRIBUTING.md).
-
-## Community respect
-
-This section is guided by the [TPV Policy](https://secondlife.com/corporate/third-party-viewers) and the [Second Life Code of Conduct](https://github.com/secondlife/viewer?tab=coc-ov-file).
-
-Firestorm code is made available during ongoing development, with the **master** branch representing the current nightly build. Developers and self-compilers are encouraged to work on their own forks and contribute back via pull requests, as detailed in the [contributing guide](CONTRIBUTING.md).
-
-If you intend to use our code for your own viewer beyond personal use, please only use code from official release branches (for example, `Firestorm_7.1.13`), rather than from pre-release/preview or nightly builds.
+Private devkits and garments are intentionally excluded: supply authorized local reference assets. The source remains available under the upstream LGPL license. See [upstream README](README.upstream.md), [LICENSE](LICENSE), and [Firestorm project](https://github.com/FirestormViewer/phoenix-firestorm). The inherited UI and icons remain provisional. Distribution is pending license/brand and Third Party Viewer compliance review.
