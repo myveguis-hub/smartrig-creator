@@ -15,7 +15,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y libexpat1-dev
-      - run: g++ -std=c++17 -Wall -Wextra -Wpedantic -c indra/newview/smartrig_native.cpp -o /tmp/smartrig_native.o
+      - run: |
+          g++ -std=c++17 -O2 -Iindra/newview indra/newview/smartrig_native.cpp indra/newview/tests/smartrig/native_test.cpp -lexpat -o /tmp/smartrig_test
+          g++ -std=c++17 -O2 -Iindra/newview indra/newview/smartrig_native.cpp indra/newview/tests/smartrig/pose_test.cpp -lexpat -o /tmp/smartrig_pose_test
+          python3 indra/newview/tests/smartrig/fixture_test.py /tmp/smartrig_test /tmp/smartrig_pose_test
   windows:
     needs: native-tests
     runs-on: windows-2022

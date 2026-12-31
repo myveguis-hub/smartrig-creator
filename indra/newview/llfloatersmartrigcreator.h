@@ -12,7 +12,9 @@ public:
 private:
     void browse(const char* field);
     void rig();
+    void capturePose();
     void status(const std::string& message);
     std::future<smartrig::Result> mJob;
     std::string mOutput;
+    std::vector<smartrig::Pose> mPoses;
 };

@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<floater name="smartrig_creator" title="SmartRig Creator | Native Rig" width="510" height="340" can_resize="false" can_minimize="true" can_close="true" single_instance="true">
+<floater name="smartrig_creator" title="SmartRig Creator | Native Rig" width="510" height="444" can_resize="false" can_minimize="true" can_close="true" single_instance="true">
   <text name="intro" left="16" top="12" width="478" height="34" follows="top|left" wrap="true">Rig clothing locally, without Blender. Use an authorized, weighted devkit DAE and an aligned garment.</text>
   <text name="reference_label" left="16" top="60" width="478" height="16">Weighted devkit DAE</text>
   <line_editor name="reference_path" left="16" top="80" width="378" height="24" max_length_chars="4096"/>
   <button name="reference_browse" left="402" top="80" width="92" height="24" label="Browse"/>
-  <text name="garment_label" left="16" top="116" width="478" height="16">Garment DAE (aligned, triangulated)</text>
-  <line_editor name="garment_path" left="16" top="136" width="378" height="24" max_length_chars="4096"/>
-  <button name="garment_browse" left="402" top="136" width="92" height="24" label="Browse"/>
-  <check_box name="separate_legs" left="16" top="172" width="478" height="22" initial_value="true" label="Isolate left/right legs (pants, leggings, jumpsuits)"/>
-  <button name="rig_button" left="16" top="208" width="236" height="30" label="Rig &amp; export DAE"/>
-  <button name="preview_button" left="260" top="208" width="234" height="30" label="Open Local Mesh"/>
-  <text name="status" left="16" top="250" width="478" height="75" wrap="true">Ready. The original DAE is never changed.</text>
+  <text name="additional_label" left="16" top="116" width="478" height="16">Additional feet / head reference (optional, same skeleton)</text>
+  <line_editor name="additional_path" left="16" top="136" width="378" height="24" max_length_chars="4096"/>
+  <button name="additional_browse" left="402" top="136" width="92" height="24" label="Browse"/>
+  <text name="garment_label" left="16" top="172" width="478" height="16">Garment DAE (aligned, triangulated)</text>
+  <line_editor name="garment_path" left="16" top="192" width="378" height="24" max_length_chars="4096"/>
+  <button name="garment_browse" left="402" top="192" width="92" height="24" label="Browse"/>
+  <check_box name="separate_legs" left="16" top="228" width="478" height="22" initial_value="true" label="Isolate left/right legs (pants, jumpsuits, paired boots)"/>
+  <button name="capture_pose" left="16" top="260" width="236" height="28" label="Capture my avatar pose / shape"/>
+  <button name="clear_poses" left="260" top="260" width="234" height="28" label="Clear captured poses"/>
+  <button name="rig_button" left="16" top="300" width="236" height="30" label="Rig &amp; export DAE"/>
+  <button name="preview_button" left="260" top="300" width="234" height="30" label="Open Local Mesh"/>
+  <text name="status" left="16" top="340" width="478" height="90" wrap="true">Ready. The original DAE is never changed.</text>
 </floater>
