@@ -1,0 +1,79 @@
+name: SmartRig Creator Windows
+on:
+  push:
+    branches: [creator-dev]
+    paths:
+      - '.github/workflows/smartrig-windows.yml'
+      - 'indra/newview/smartrig_native.*'
+      - 'indra/newview/llfloatersmartrigcreator.*'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libexpat1-dev
+      - run: g++ -std=c++17 -Wall -Wextra -Wpedantic -c indra/newview/smartrig_native.cpp -o /tmp/smartrig_native.o
+  windows:
+    needs: native-tests
+    runs-on: windows-2022
+    timeout-minutes: 180
+    env:
+      AUTOBUILD_VSVER: '170'
+      AUTOBUILD_ADDRSIZE: '64'
+      AUTOBUILD_BUILD_ID: ${{ github.run_id }}
+      AUTOBUILD_VARIABLES_FILE: ${{ github.workspace }}/.build-vars/variables
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: FirestormViewer/fs-build-variables
+          path: .build-vars
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install build dependencies
+        shell: pwsh
+        run: |
+          python -m pip install -r requirements.txt
+          if (-not (Test-Path 'C:\Program Files (x86)\NSIS\makensis.exe')) {
+            choco install nsis -y --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          if (-not (Test-Path 'C:\cygwin64\bin\patch.exe')) {
+            $setup = "$env:RUNNER_TEMP\cygwin-setup.exe"
+            Invoke-WebRequest https://cygwin.com/setup-x86_64.exe -OutFile $setup
+            $p = Start-Process -FilePath $setup -ArgumentList '-q -n -N -d -R C:\cygwin64 -s https://mirrors.kernel.org/sourceware/cygwin/ -P patch' -Wait -PassThru
+            if ($p.ExitCode -ne 0) { exit $p.ExitCode }
+          }
+          if (-not (Test-Path 'C:\cygwin64\bin\patch.exe')) { throw 'Cygwin patch missing' }
+          'C:\cygwin64\bin' | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          'C:\Program Files (x86)\NSIS' | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+      - name: Configure open-source viewer
+        shell: cmd
+        run: |
+          set "PATH=%SystemRoot%;%SystemRoot%\System32;%SystemRoot%\System32\Wbem;%PATH%"
+          autobuild configure -A 64 -c ReleaseFS_open -- --package --openal --chan Dev -DLL_TESTS:BOOL=FALSE
+      - name: Build unsigned Windows package
+        shell: cmd
+        run: |
+          set "PATH=%SystemRoot%;%SystemRoot%\System32;%SystemRoot%\System32\Wbem;%PATH%"
+          autobuild build -A 64 -c ReleaseFS_open --no-configure
+      - name: Locate installer
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path . -Directory -Filter 'build-*' | ForEach-Object {
+            Get-ChildItem $_.FullName -Recurse -Filter '*.exe' | Where-Object { $_.Name -match '(Setup|Installer|SmartRigCreator|Phoenix-Firestorm)' } | Select-Object FullName,Length
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SmartRig-Creator-Windows-unsigned
+          path: |
+            build-*/newview/*.exe
+            build-*/newview/Release/*Setup*.exe
+            build-*/newview/Release/*Installer*.exe
+          if-no-files-found: error
+          retention-days: 7
