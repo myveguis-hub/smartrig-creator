@@ -55,12 +55,12 @@ jobs:
       - name: Configure open-source viewer
         shell: cmd
         run: |
-          set "PATH=%SystemRoot%;%SystemRoot%\System32;%SystemRoot%\System32\Wbem;%PATH%"
+          set "PATH=C:\cygwin64\bin;%SystemRoot%;%SystemRoot%\System32;%SystemRoot%\System32\Wbem;%PATH%"
           autobuild configure -A 64 -c ReleaseFS_open -- --package --openal --chan Dev -DLL_TESTS:BOOL=FALSE
       - name: Build unsigned Windows package
         shell: cmd
         run: |
-          set "PATH=%SystemRoot%;%SystemRoot%\System32;%SystemRoot%\System32\Wbem;%PATH%"
+          set "PATH=C:\cygwin64\bin;%SystemRoot%;%SystemRoot%\System32;%SystemRoot%\System32\Wbem;%PATH%"
           autobuild build -A 64 -c ReleaseFS_open --no-configure
       - name: Locate installer
         shell: pwsh
