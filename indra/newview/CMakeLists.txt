@@ -196,6 +196,8 @@ set(viewer_SOURCE_FILES
     # <FS:Ansariel> [Legacy Bake]
     llagentwearablesfetch.cpp
     vjlocalmesh.cpp
+    llfloatersmartrigcreator.cpp
+    smartrig_native.cpp
     vjfloaterlocalmesh.cpp
     vjlocalmeshimportdae.cpp
 
@@ -1043,6 +1045,8 @@ set(viewer_HEADER_FILES
     omnifilter.h
     omnifilterengine.h
     vjlocalmesh.h
+    llfloatersmartrigcreator.h
+    smartrig_native.h
     vjfloaterlocalmesh.h
     vjlocalmeshimportdae.h
 
@@ -2593,6 +2597,7 @@ target_link_libraries(${VIEWER_BINARY_NAME}
         llappearance
         ${LLPHYSICSEXTENSIONS_LIBRARIES}
         ll::bugsplat
+        ll::expat
         ll::ndof
         ll::tracy
         ll::openxr

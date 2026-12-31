@@ -2446,6 +2446,9 @@
           <menu_item_call.on_click function="Floater.Show" parameter="local_mesh_floater"/>
         </menu_item_call>
         <!-- local mesh end -->
+        <menu_item_call enabled="true" label="SmartRig Creator" name="smartrig_creator">
+          <menu_item_call.on_click function="Floater.Show" parameter="smartrig_creator"/>
+        </menu_item_call>
 
       <menu_item_separator/>
         <menu_item_call
